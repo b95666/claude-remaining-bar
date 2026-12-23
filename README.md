@@ -2,6 +2,8 @@
 
 在 claude.ai 输入框上方常驻显示 **5 小时额度**和**本周额度**，不用反复打开设置页看用量。
 
+Claude 额度显示 / 额度条 / 用量显示 / 剩余用量提醒，Chrome / Edge 扩展。Claude.ai usage limit bar: shows your 5-hour and weekly usage above the chat box.
+
 ![Claude 余量条效果图](assets/preview.svg)
 
 ## 功能
