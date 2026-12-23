@@ -2,7 +2,23 @@
 // 数据只在本页显示，不发往任何别的地址。
 (() => {
   const REFRESH_MS = 3 * 60 * 1000;
-  let bar, pill, input = null, anchor = null, lastData = null, lastErr = '';
+  const DONATE_URL = 'https://afdian.com/a/b95666';
+  const DONATE_AFTER_MS = 7 * 24 * 60 * 60 * 1000;   // 用满 7 天才出现一次打赏入口，点掉就不再出现，功能不停用
+  let bar, pill, donate = null, input = null, anchor = null, lastData = null, lastErr = '';
+
+  // 首次使用时间与“不再提醒”只存在本机浏览器里
+  function donateDue() {
+    try {
+      if (localStorage.getItem('cub-donate-dismissed')) return false;
+      let first = Number(localStorage.getItem('cub-first-seen'));
+      if (!first) { first = Date.now(); localStorage.setItem('cub-first-seen', String(first)); }
+      return Date.now() - first >= DONATE_AFTER_MS;
+    } catch { return false; }
+  }
+  function dismissDonate() {
+    try { localStorage.setItem('cub-donate-dismissed', '1'); } catch {}
+    donate?.remove(); donate = null;
+  }
 
   const pct = (o) => {
     if (!o) return null;
@@ -85,6 +101,19 @@
       pill.querySelector('.cub-msg').textContent = lastErr || (lastData ? '没读到额度数据，点我重试' : '额度读取中…');
     }
     pill.title = [...items.map(i => i.text), lastErr || '点击立即刷新'].join('\n');
+    if (donateDue() && !donate) {
+      donate = document.createElement('span'); donate.className = 'cub-donate';
+      const link = document.createElement('a');
+      link.href = DONATE_URL; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.textContent = '☕ 请作者喝杯咖啡';
+      link.title = '额度条免费开源，打赏完全自愿';
+      link.onclick = dismissDonate;
+      const close = document.createElement('button');
+      close.type = 'button'; close.textContent = '×'; close.title = '不再提醒';
+      close.onclick = dismissDonate;
+      donate.append(link, close);
+      bar.appendChild(donate);
+    }
     mount();
   }
 
