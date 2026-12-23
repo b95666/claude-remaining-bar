@@ -1,0 +1,30 @@
+/* 正常排在输入框上方的一行：不用 position: fixed，不设 z-index */
+#cub-bar{display:block;flex:none;align-self:stretch;width:100%;box-sizing:border-box;margin:0 0 8px;padding:0;container-type:inline-size;text-align:left}
+#cub-bar .cub-pill{display:inline-flex;gap:8px;align-items:center;max-width:100%;box-sizing:border-box;overflow:hidden;vertical-align:top;
+  font:12px/18px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:inherit;cursor:pointer;white-space:nowrap;user-select:none}
+
+/* 每个额度一枚彩色胶囊：--a → --b 是进度条的渐变，底色和边框取同一色系的浅色 */
+#cub-bar .cub-teal{--a:#0c97a6;--b:#2dd4bf}
+#cub-bar .cub-violet{--a:#8b5cf6;--b:#e879c6}
+#cub-bar .cub-amber{--a:#e07a00;--b:#fbbf24}
+#cub-bar .cub-red{--a:#d9364a;--b:#ff7a59}
+#cub-bar .cub-item{display:inline-flex;align-items:center;gap:7px;flex:none;box-sizing:border-box;height:28px;padding:0 12px 0 9px;border-radius:14px;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--a) 20%,transparent),color-mix(in srgb,var(--b) 11%,transparent));
+  border:1px solid color-mix(in srgb,var(--a) 38%,transparent);transition:border-color .15s}
+#cub-bar .cub-pill:hover .cub-item{border-color:color-mix(in srgb,var(--a) 75%,transparent)}
+#cub-bar .cub-ico{width:15px;height:15px;flex:none;fill:none;stroke:color-mix(in srgb,var(--a) 82%,currentColor);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#cub-bar b{font-weight:600}
+#cub-bar .cub-track{width:72px;height:8px;flex:none;border-radius:4px;background:color-mix(in srgb,var(--a) 24%,transparent);overflow:hidden}
+#cub-bar .cub-fill{display:block;height:100%;min-width:4px;border-radius:4px;background:linear-gradient(90deg,var(--a),var(--b))}
+#cub-bar .cub-num{font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--a) 62%,currentColor)}
+#cub-bar .cub-sub{opacity:.78;font-variant-numeric:tabular-nums}
+
+/* 开着侧边栏、输入框变窄时，依次收起：美东时间 → “后重置”三个字 → 进度条变短 → 倒计时 → 图标 → 进度条 */
+@container (max-width:675px){#cub-bar .cub-clock{display:none}}
+@container (max-width:575px){#cub-bar .cub-word{display:none}}
+@container (max-width:500px){#cub-bar .cub-track{width:36px}#cub-bar .cub-item{gap:5px;padding:0 9px 0 7px}}
+@container (max-width:402px){#cub-bar .cub-left{display:none}}
+@container (max-width:312px){#cub-bar .cub-ico{display:none}}
+@container (max-width:270px){#cub-bar .cub-track{display:none}}
+/* 上次的数字还在、但这次没读到：变淡，鼠标停上去看原因 */
+#cub-bar .cub-err .cub-item:has(.cub-track){opacity:.55}

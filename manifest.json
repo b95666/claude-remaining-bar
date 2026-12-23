@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Claude 额度条",
+  "version": "1.2.0",
+  "description": "在 claude.ai 输入框上方显示 5 小时额度和周额度。只读取 claude.ai 自己的额度数据，不发往别处。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "bar.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

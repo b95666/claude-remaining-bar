@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="190" viewBox="0 0 920 190">
+  <defs>
+    <linearGradient id="teal" x1="0" x2="1"><stop offset="0" stop-color="#0c97a6"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+    <linearGradient id="violet" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#e879c6"/></linearGradient>
+  </defs>
+  <rect width="920" height="190" rx="18" fill="#ffffff"/>
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17">
+    <rect x="28" y="28" width="400" height="44" rx="22" fill="#e6f7f5" stroke="#7fd1c8"/>
+    <text x="52" y="57" fill="#123b3a">◷ <tspan font-weight="700">5小时</tspan></text>
+    <rect x="150" y="45" width="110" height="11" rx="5.5" fill="#bfe9e4"/>
+    <rect x="150" y="45" width="68" height="11" rx="5.5" fill="url(#teal)"/>
+    <text x="274" y="57" font-weight="700" fill="#0b7285">62%</text>
+    <text x="326" y="57" fill="#456">2时31分后重置</text>
+
+    <rect x="448" y="28" width="444" height="44" rx="22" fill="#f4efff" stroke="#c4b5fd"/>
+    <text x="472" y="57" fill="#35215e">▦ <tspan font-weight="700">本周</tspan></text>
+    <rect x="552" y="45" width="110" height="11" rx="5.5" fill="#ddd0ff"/>
+    <rect x="552" y="45" width="37" height="11" rx="5.5" fill="url(#violet)"/>
+    <text x="676" y="57" font-weight="700" fill="#6d28d9">34%</text>
+    <text x="728" y="57" fill="#456">3天8时后重置</text>
+
+    <rect x="28" y="96" width="864" height="66" rx="18" fill="#ffffff" stroke="#d8d8d8"/>
+    <text x="52" y="137" fill="#777">输入消息…</text>
+  </g>
+</svg>
