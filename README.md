@@ -1,8 +1,8 @@
-# Claude 额度条
+# Claude 余量条
 
 在 claude.ai 输入框上方常驻显示 **5 小时额度**和**本周额度**，不用反复打开设置页看用量。
 
-![Claude 额度条效果图](assets/preview.svg)
+![Claude 余量条效果图](assets/preview.svg)
 
 ## 功能
 
@@ -31,7 +31,7 @@
 把下面这段发给能操作你电脑的智能体（Claude Code、Codex 等），它能替你下载、解压并放好文件夹：
 
 ```text
-帮我安装这个 Chrome 扩展：https://github.com/b95666/claude-usage-bar
+帮我安装这个 Chrome 扩展：https://github.com/b95666/claude-remaining-bar
 1. 从 Releases 下载最新版 zip，解压到一个长期保留的文件夹（不要放临时目录，装好后也不要删）。
 2. 告诉我解压后包含 manifest.json 的文件夹完整路径。
 3. 然后指导我完成最后一步：打开 chrome://extensions，打开开发者模式，点“加载已解压的扩展程序”，选择那个文件夹。
