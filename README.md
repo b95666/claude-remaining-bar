@@ -14,11 +14,13 @@ Claude 额度显示 / 额度条 / 用量显示 / 剩余用量提醒，Chrome / E
 - 深色、浅色界面都适配
 - 输入框变窄时自动收起次要信息，不遮挡输入框和菜单
 - 每 3 分钟自动刷新；点击额度条可立即刷新
-- 用满 7 天后会出现一次小小的打赏入口，点掉就不再出现，功能永远不停用
+- GitHub 手动安装版用满 7 天后会出现一次小小的打赏入口，点掉就不再出现，功能永远不停用；Chrome 应用商店版没有打赏入口
 
 ## 安装
 
-目前通过 Chrome / Edge 的开发者模式安装：
+**[在 Chrome 应用商店安装](https://chrome.google.com/webstore/detail/jebnppjbbmmkpgciocjhokgahlnchgfc)**（推荐，一键安装、自动更新）
+
+也可以通过 Chrome / Edge 的开发者模式手动安装：
 
 1. 在本仓库右侧 **Releases** 下载最新版 zip，解压到一个长期保留的文件夹。
 2. Chrome 打开 `chrome://extensions`；Edge 打开 `edge://extensions`。
@@ -47,7 +49,7 @@ Claude 额度显示 / 额度条 / 用量显示 / 剩余用量提醒，Chrome / E
 - 只请求 claude.ai 自己域名下的组织与额度接口
 - 不向任何第三方服务器发送数据
 - 不收集账号、密码、对话内容或使用统计
-- 首次使用时间与“不再提醒打赏”只存在本机浏览器，不上传
+- GitHub 手动安装版的首次使用时间与“不再提醒打赏”只存在本机浏览器，不上传；Chrome 应用商店版不存这些标记
 - 代码只有 `manifest.json`、`content.js`、`bar.css` 三个文件，可以直接审查
 
 ## 说明
